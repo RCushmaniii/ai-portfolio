@@ -21,7 +21,7 @@
 
 ## Overview
 
-AI Portfolio is a Next.js application that powers the project showcase at [cushlabs.ai](https://cushlabs.ai). Rather than maintaining portfolio content in a CMS or database, each GitHub repository contains a `PORTFOLIO.md` file with structured YAML frontmatter. A sync script fetches these files, validates them with Zod, enriches the data with GitHub API metadata (stars, forks, language, topics), and generates a static JSON file consumed at build time.
+AI Portfolio is a Next.js application that powers a standalone project showcase built from the same project files as [cushlabs.ai](https://cushlabs.ai). Rather than maintaining portfolio content in a CMS or database, each GitHub repository contains a `PORTFOLIO.md` file with structured YAML frontmatter. A sync script fetches these files, validates them with Zod, enriches the data with GitHub API metadata (stars, forks, language, topics), and generates a static JSON file consumed at build time.
 
 The result is a fast, reliable portfolio site with zero runtime API dependencies. Content updates happen through a simple workflow: edit `PORTFOLIO.md` in any repo, run the sync script, and deploy.
 

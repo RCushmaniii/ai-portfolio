@@ -352,7 +352,8 @@ async function main() {
         ...result.data,
         body_markdown: body.trim(),
         repo_name: repo.name,
-        repo_url: repo.html_url,
+        // Private repos 404 for visitors, so publish no link to them.
+        repo_url: repo.private ? "" : repo.html_url,
         thumbnail_fallback: `https://opengraph.githubassets.com/1/RCushmaniii/${repo.name}`,
         github_stars: repo.stargazers_count,
         github_forks: repo.forks_count,

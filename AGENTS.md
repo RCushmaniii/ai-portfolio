@@ -2,11 +2,11 @@
 
 ## Project Overview
 
-A Next.js 15 portfolio application that aggregates project data from GitHub repositories and displays them in a filterable, statically-generated showcase at cushlabs.ai. Each repo contains a `PORTFOLIO.md` with YAML frontmatter; a sync script fetches, validates, and outputs static JSON consumed at build time.
+A Next.js 16 portfolio application that aggregates project data from GitHub repositories and displays them in a filterable, statically-generated showcase at https://ai-portfolio-cushlabs.vercel.app. It is NOT the portfolio on cushlabs.ai: that site (the `cushlabs` repo, Astro) runs its own sync from the same PORTFOLIO.md files. Each repo contains a `PORTFOLIO.md` with YAML frontmatter; a sync script fetches, validates, and outputs static JSON consumed at build time.
 
 ## Tech Stack
 
-- Next.js 15 (App Router)
+- Next.js 16 (App Router)
 - React 19
 - TypeScript (strict mode)
 - Tailwind CSS + shadcn/ui
@@ -92,7 +92,7 @@ pnpm test:ui
 
 ### URL-Driven Filter State
 - Category and sort stored in URL search params (`?category=X&sort=Y`)
-- `useSearchParams()` requires a `<Suspense>` boundary in Next.js 15 — do NOT remove it
+- `useSearchParams()` requires a `<Suspense>` boundary in Next.js 15 and later — do NOT remove it
 - Params cleared when set to defaults ('all', 'priority') for clean URLs
 
 ### Data Pipeline
@@ -155,3 +155,21 @@ git push    # Triggers Vercel auto-deploy
 - Portfolio content quality — filling in PORTFOLIO.md files across repos
 - Image pipeline — sourcing thumbnails and hero images for projects
 - SEO optimization — OG images, structured data
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

@@ -3,19 +3,16 @@
     "video_url": "/video/portfolio-brief.mp4",
     "video_poster": "/images/portfolio-brief-poster.webp"
   },
-  "ny-english-messenger-bot": {
-    "thumbnail": "https://cdn.cushlabs.ai/ny-english-messenger-bot/public/images/thumb.webp"
-  },
   "cushlabs-sticker-gen": {
     "thumbnail": "https://cdn.cushlabs.ai/cushlabs-sticker-gen/docs/images/thumbnail.png"
   },
   "cushlabs": {
     "video_url": "https://cushlabs.ai/images/portfolio/cushlabs-brief.mp4",
-    "video_poster": "/images/portfolio/cushlabs-video-poster.jpg"
+    "video_poster": "https://www.cushlabs.ai/images/portfolio/cushlabs-brief-poster.webp"
   },
   "cushlabs-voice-agent": {
-    "headline": "Never Miss Another Lead Call",
-    "subheadline": "AI voice agents that answer every call, qualify leads, and book appointments — 24/7 with sub-500ms response times.",
+    "headline": "Answer the Calls You're Missing Today",
+    "subheadline": "AI voice agents that answer inbound calls, qualify leads, and book appointments — 24/7 with sub-500ms response times.",
     "good_for": [
       "Service businesses losing leads to voicemail and hold times",
       "Teams paying for receptionists but still missing after-hours calls",
@@ -27,10 +24,10 @@
       "Teams that haven't defined their qualification criteria yet"
     ],
     "what_you_get": [
-      "Custom AI voice agent trained on your business, live in 2 weeks",
+      "Custom AI voice agent that answers from your approved content",
       "Real-time Google Calendar integration — books confirmed appointments mid-call",
       "Full call analytics dashboard with lead scoring and conversation logs",
-      "24/7 coverage with zero hold times and natural conversation flow"
+      "24/7 coverage, designed so callers are not put on hold"
     ]
   },
   "converso-ai-chatbot-saas": {
@@ -75,7 +72,7 @@
   },
   "ny-english-teacher": {
     "headline": "Stop Trading Hours for Leads",
-    "subheadline": "Automated lead generation platform that replaces 4 roles — SDR, marketer, assistant, and brand manager — on $0/month infrastructure.",
+    "subheadline": "Automated lead generation platform that carries four agency functions on $0/month infrastructure.",
     "good_for": [
       "Solo professionals burning 10+ hours/week on admin and follow-ups",
       "Service providers who can't justify premium pricing with a template website",
@@ -94,7 +91,7 @@
     ]
   },
   "ai-resume-tailor": {
-    "headline": "75% of Resumes Never Reach a Human",
+    "headline": "See Why Your Resume Gets Filtered Out",
     "subheadline": "AI-powered ATS analysis that shows exactly why resumes get filtered and how to fix them — in under 10 seconds.",
     "good_for": [
       "Job seekers getting ghosted after applying to dozens of positions",

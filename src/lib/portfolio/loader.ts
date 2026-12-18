@@ -52,11 +52,14 @@ function resolveAssetUrl(
 // Matches the cushlabs site's default-card.svg.
 const BRANDED_FALLBACK = "/images/portfolio/default-card.svg";
 
-// Accept a resolved thumbnail only if it is a local /images/ path or an R2 CDN
-// URL; otherwise return the branded card. Prevents emitting any URL that could
+// CushLabs Games serves its own artwork from its public site.
+const GAMES_BASE = "https://games.cushlabs.ai";
+
+// Accept a resolved thumbnail only if it is a local /images/ path, an R2 CDN URL
+// or a CushLabs Games URL; otherwise return the branded card. Prevents emitting any URL that could
 // 404 (e.g. a private-repo GitHub OpenGraph card).
 function thumbnailOrBranded(url: string | null): string {
-  if (url && (url.startsWith("/images/") || url.startsWith(`${CDN_BASE}/`))) {
+  if (url && (url.startsWith("/images/") || url.startsWith(`${CDN_BASE}/`) || url.startsWith(`${GAMES_BASE}/`))) {
     return url;
   }
   return BRANDED_FALLBACK;
