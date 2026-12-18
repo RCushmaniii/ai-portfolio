@@ -31,11 +31,13 @@ export function ProjectSidebar({ project, locale }: ProjectSidebarProps) {
             </a>
           </Button>
         )}
-        <Button variant="outline" asChild className="w-full">
-          <a href={project.repo_url} target="_blank" rel="noopener noreferrer">
-            <GithubIcon className="mr-2 h-4 w-4" /> GitHub
-          </a>
-        </Button>
+        {project.repo_url && (
+          <Button variant="outline" asChild className="w-full">
+            <a href={project.repo_url} target="_blank" rel="noopener noreferrer">
+              <GithubIcon className="mr-2 h-4 w-4" /> GitHub
+            </a>
+          </Button>
+        )}
       </div>
 
       {/* Metadata */}

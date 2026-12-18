@@ -69,6 +69,10 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
+        hostname: "games.cushlabs.ai",
+      },
+      {
+        protocol: "https",
         hostname: "www.nyenglishteacher.com",
       },
       {
