@@ -248,12 +248,11 @@ function reportSyncIssues(issues: SyncIssue[]): void {
     const existing = findExistingSyncIssue();
 
     if (existing) {
-      // Update existing issue: add comment with latest report + update title
+      // Replace the report, so the issue always describes the latest sync
       withBodyFile(body, (f) =>
-        gh(`issue comment ${existing} ${GH_REPO_FLAG} --body-file "${f}"`),
-      );
-      gh(
-        `issue edit ${existing} ${GH_REPO_FLAG} --title ${JSON.stringify(title)}`,
+        gh(
+          `issue edit ${existing} ${GH_REPO_FLAG} --title ${JSON.stringify(title)} --body-file "${f}"`,
+        ),
       );
       console.log(`\n📋 Updated GitHub Issue #${existing}: ${title}`);
     } else {

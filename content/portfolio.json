@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T02:14:22.845Z",
+  "generated_at": "2026-12-19T18:04:40.337Z",
   "projects": [
     {
       "portfolio_enabled": true,
@@ -753,13 +753,19 @@
       "video_poster": "",
       "hero_images": [
         {
-          "src": "https://games.cushlabs.ai/og/nebula-guard.png"
+          "src": "/images/portfolio/cushlabs-games-01.webp",
+          "alt_en": "CushLabs Games home page with the Nebula Guard and Brick Blitz games",
+          "alt_es": "Página de inicio de CushLabs Games con los juegos Nebula Guard y Brick Blitz"
         },
         {
-          "src": "https://games.cushlabs.ai/og/brick-blitz.png"
+          "src": "/images/portfolio/cushlabs-games-02.webp",
+          "alt_en": "Zombie Barricade gameplay: a horde coming down a highway toward the barricade",
+          "alt_es": "Partida de Zombie Barricade: una horda avanza por la carretera hacia la barricada"
         },
         {
-          "src": "https://games.cushlabs.ai/og/tank-duel.png"
+          "src": "/images/portfolio/cushlabs-games-03.webp",
+          "alt_en": "Nebula Guard menu with four themes and online two-player rooms",
+          "alt_es": "Menú de Nebula Guard con cuatro temas y salas en línea para dos jugadores"
         }
       ],
       "tags": [
@@ -1514,33 +1520,23 @@
       "hero_images": [
         {
           "src": "/images/ai-resume-tailor-01.png",
-          "alt_en": "AI Resume Tailor landing page introducing bilingual ATS resume optimization with instant feedback",
-          "alt_es": "Página principal de AI Resume Tailor que presenta la optimización bilingüe de currículums para sistemas ATS con retroalimentación instantánea"
-        },
-        {
-          "src": "/images/ai-resume-tailor-02.png",
-          "alt_en": "Resume and job description input screen where the user pastes both for analysis",
-          "alt_es": "Pantalla de entrada del currículum y la descripción del puesto donde el usuario pega ambos para el análisis"
+          "alt_en": "AI Resume Tailor title slide",
+          "alt_es": "Portada de AI Resume Tailor"
         },
         {
           "src": "/images/ai-resume-tailor-03.png",
-          "alt_en": "ATS match score result with overall compatibility percentage for the pasted resume",
-          "alt_es": "Resultado de la puntuación de compatibilidad ATS con el porcentaje general para el currículum pegado"
+          "alt_en": "The black box problem: candidates apply without getting any feedback",
+          "alt_es": "El problema de la caja negra: los candidatos se postulan sin recibir retroalimentación"
         },
         {
           "src": "/images/ai-resume-tailor-04.png",
-          "alt_en": "Missing keywords panel highlighting terms from the job posting absent in the resume",
-          "alt_es": "Panel de palabras clave faltantes que resalta los términos de la oferta de empleo ausentes en el currículum"
+          "alt_en": "Resume analysis with a match score out of 100",
+          "alt_es": "Análisis del currículum con un puntaje de compatibilidad sobre 100"
         },
         {
           "src": "/images/ai-resume-tailor-05.png",
-          "alt_en": "Severity-coded suggestion list using red, amber, and blue to prioritize fixes",
-          "alt_es": "Lista de sugerencias codificadas por gravedad que usa rojo, ámbar y azul para priorizar las correcciones"
-        },
-        {
-          "src": "/images/ai-resume-tailor-06.png",
-          "alt_en": "Stripe checkout for upgrading from free analyses to a paid plan",
-          "alt_es": "Pago con Stripe para pasar de los análisis gratuitos a un plan de pago"
+          "alt_en": "Suggestions sorted by priority: critical, warning and tip",
+          "alt_es": "Sugerencias ordenadas por prioridad: crítica, advertencia y consejo"
         }
       ],
       "tags": [
@@ -2238,11 +2234,6 @@
           "alt_es": "Las Barreras para la Organizacion — clasificacion manual, sistemas inconsistentes, complejidad tecnica"
         },
         {
-          "src": "/images/ai-filesense-05.png",
-          "alt_en": "Hours of low-value decision making, ad-hoc folders that fail, AI tools requiring complex APIs",
-          "alt_es": "Horas de decisiones de bajo valor, carpetas improvisadas que fallan, herramientas IA que requieren APIs complejas"
-        },
-        {
           "src": "/images/ai-filesense-06.png",
           "alt_en": "AI FileSense — Just click and go. Zero configuration. Powered by Claude Haiku.",
           "alt_es": "AI FileSense — Solo haz clic. Cero configuracion. Impulsado por Claude Haiku."
@@ -2457,6 +2448,7 @@
         "SM-2 Spaced Repetition",
         "JSON Content Collections",
         "localStorage (Phase 1)",
+        "Neon Postgres (API rate limiting)",
         "Vercel"
       ],
       "thumbnail": "/images/expatdrive__thumb.webp",
@@ -2786,7 +2778,7 @@
         "WebP",
         "WhatsApp stickers API"
       ],
-      "thumbnail": "",
+      "thumbnail": "/docs/images/thumbnail.png",
       "status": "Production",
       "problem": "You ask an AI for a sheet of cute stickers and it happily delivers — except every sticker is welded onto a fake checkerboard background, wrapped in a white outline the exact same color as everything around it, and WhatsApp flatly refuses to accept any of it. There is no \"send to WhatsApp\" button anywhere. Getting from \"look how adorable these are\" to \"they're actually in my chats\" turns out to be a surprisingly deep rabbit hole — so I built the little factory that runs the whole trip for you.\n",
       "solution": "Instead of fighting to erase the background, the pipeline keeps only the artwork and draws a crisp new sticker outline around it — so checkerboards and shadows simply can't sneak through. It figures out the grid on its own and keeps each sticker's little extras (hearts, zzz's, confetti, captions) attached to the right character, then bundles everything into one tap-to-install app that WhatsApp actually trusts — and that quietly refreshes itself whenever you add a new pack. From a raw AI sheet to live-in-your-chats is about five minutes.\n",
@@ -2804,9 +2796,35 @@
       ],
       "demo_url": "https://stickers.cushlabs.ai",
       "live_url": "https://stickers.cushlabs.ai",
-      "demo_video_url": "",
+      "demo_video_url": "/docs/video/sticker-gen-brief.mp4",
       "video_poster": "",
-      "hero_images": [],
+      "hero_images": [
+        {
+          "src": "/docs/images/portfolio/slider-01.jpg",
+          "alt_en": "Sticker Gen homepage hero — 'Say it with a sticker', with sample axolotl, husky, and 'Puro clásico' stickers and a Download for Android button",
+          "alt_es": "Página principal de Sticker Gen — 'Dilo con un sticker', con stickers de muestra (axolotl, husky y 'Puro clásico') y un botón de descargar para Android"
+        },
+        {
+          "src": "/docs/images/portfolio/slider-02.jpg",
+          "alt_en": "Pack gallery — Axolotl, Barbarian, Diner Darling, Frog, Bird, and Bug Moods packs, each with four preview stickers",
+          "alt_es": "Galería de paquetes — packs Axolotl, Barbarian, Diner Darling, Frog, Bird y Bug Moods, cada uno con cuatro stickers de muestra"
+        },
+        {
+          "src": "/docs/images/portfolio/slider-03.jpg",
+          "alt_en": "Download page for the CushLabs Stickers Android app — version, size, included packs, and a direct APK download button",
+          "alt_es": "Página de descarga de la app de stickers de CushLabs para Android — versión, tamaño, paquetes incluidos y un botón de descarga directa del APK"
+        },
+        {
+          "src": "/docs/images/portfolio/slider-04.jpg",
+          "alt_en": "English contact page — 'Get in touch' with email, CushLabs AI Services, and custom branded sticker pack options",
+          "alt_es": "Página de contacto en inglés — 'Get in touch' con correo, CushLabs AI Services y la opción de packs de stickers personalizados"
+        },
+        {
+          "src": "/docs/images/portfolio/slider-05.jpg",
+          "alt_en": "Spanish (es-MX) contact page — 'Contáctanos', demonstrating the site's full bilingual build",
+          "alt_es": "Página de contacto en español (es-MX) — 'Contáctanos', que muestra el sitio totalmente bilingüe"
+        }
+      ],
       "tags": [
         "image-processing",
         "python",
@@ -3004,9 +3022,6 @@
         },
         {
           "src": "/images/portfolio/cushlabs-03.webp"
-        },
-        {
-          "src": "/images/portfolio/cushlabs-04.webp"
         },
         {
           "src": "/images/portfolio/cushlabs-05.webp"
@@ -3865,11 +3880,6 @@
           "alt_es": "MazeBreak GDD Wiki diapositiva 3"
         },
         {
-          "src": "/images/mazebreak-wiki-04.png",
-          "alt_en": "MazeBreak GDD Wiki slide 4",
-          "alt_es": "MazeBreak GDD Wiki diapositiva 4"
-        },
-        {
           "src": "/images/mazebreak-wiki-05.png",
           "alt_en": "MazeBreak GDD Wiki slide 5",
           "alt_es": "MazeBreak GDD Wiki diapositiva 5"
@@ -3893,7 +3903,7 @@
         "search",
         "authentication"
       ],
-      "body_markdown": "## Overview\n\nThe MazeBreak GDD Wiki is a private documentation platform built for a 2-person Roblox game development team. It transforms a 30+ page Game Design Document into a searchable, navigable web application with 24 chapters covering everything from combat systems and enemy AI to monetization strategy and technical architecture.\n\nThe wiki serves as the single source of truth for all game design decisions, accessible instantly from any browser while working in Roblox Studio.\n\n## The Challenge\n\nGame development teams working from traditional design documents face compounding friction:\n\n- **Navigation bottleneck:** A 30+ page Word document requires scrolling and Ctrl+F to find anything, breaking flow during active development\n- **Cross-referencing difficulty:** Related systems (e.g., enemy damage and loot tables) live in separate sections with no linking between them\n- **Search limitations:** Word's find function matches exact text only — no fuzzy matching, no relevance ranking, no snippet previews\n- **Access control:** Sharing a Google Doc or Dropbox file offers limited control over who can view sensitive design decisions\n- **Update friction:** Editing a shared document risks formatting issues, merge conflicts, and unclear version history\n- **Context switching:** Developers working in Roblox Studio need to alt-tab to a separate application and manually locate the relevant section\n\nWithout a purpose-built reference tool, design documents become write-once artifacts that the team avoids consulting.\n\n## The Solution\n\nThe MazeBreak GDD Wiki addresses each friction point with targeted design decisions:\n\n**Instant Search:**\n\n- Ctrl+K opens a command-palette-style search modal\n- Fuse.js fuzzy matching finds results even with typos or partial terms\n- Results show chapter title, matched section heading, and text snippet with context\n- Keyboard navigation (arrow keys + Enter) keeps hands on the keyboard\n- Sub-50ms response time — faster than the developer can finish typing\n\n**Structured Navigation:**\n\n- 24 chapters organized into 7 logical groups (Core Design, Systems, Content & Economy, etc.)\n- Collapsible sidebar with active chapter highlighting\n- Previous/Next chapter navigation at the bottom of every page\n- Right-sidebar table of contents generated from H2/H3 headings with scroll tracking\n\n**Effortless Content Updates:**\n\n- Each chapter is a standalone markdown file with YAML frontmatter\n- Edit a `.md` file, commit, push — Vercel auto-deploys within 60 seconds\n- No CMS to learn, no database to manage, no build step to run manually\n- Git history provides full version tracking for free\n\n**Restricted Access:**\n\n- Clerk authentication with Google sign-in\n- Public sign-up disabled — only manually-provisioned users can access\n- Zero monthly cost on Clerk's free Hobby tier\n- No content visible without authentication\n\n**Developer-First Design:**\n\n- Dark mode UI inspired by Linear, Raycast, and Stripe Docs\n- JetBrains Mono headings, Plus Jakarta Sans body text\n- Syntax-highlighted code blocks for Luau snippets in the GDD\n- Tables render with proper styling — critical for stat tables, damage matrices, and loot probabilities\n- Design rule blockquotes render with colored accents (blue for rules, amber for warnings, red for danger)\n\n## Video Walkthrough\n\n[MazeBreak: Taming the GDD](/video/MazeBreak__Taming_the_GDD.mp4) — A full walkthrough of the documentation engine, demonstrating search, navigation, theming, and PDF export.\n\n## Screenshots\n\n![The Documentation Engine for Game Design](/images/mazebreak-wiki-01.png)\n_Hero — The documentation engine transforms scattered design files into a single searchable platform._\n\n![The 200-Page Monster](/images/mazebreak-wiki-02.png)\n_The Problem — Unreadable monoliths, scattered threads, and days wasted hunting for basic rules._\n\n![Order from Chaos](/images/mazebreak-wiki-03.png)\n_The Workflow — Markdown native content, Git push, instant deploy. Single source of truth._\n\n![Documentation Engine Cover](/images/mazebreak-wiki-04.png)\n_MazeBreak GDD Wiki — Purpose-built documentation for game development teams._\n\n![Smart Engineering Decisions](/images/mazebreak-wiki-05.png)\n_Architecture — Vite eager imports, Fuse.js client-side search, React Router, and browser-native print._\n\n![Stop Managing Documents](/images/mazebreak-wiki-06.png)\n_Value Proposition — Search speed of Algolia, reading experience of Stripe, cost of static HTML._\n\n![Taming the 200-Page GDD Monster](/images/mazebreak-wiki-07.png)\n_Full Infographic — Problem, solution, architecture, and technical decisions at a glance._\n\n## Technical Highlights\n\n- **React 19 + Vite 7:** Fast build times, hot module replacement, and modern React features\n- **Client-Side Search Architecture:** Fuse.js indexes all markdown content at app initialization — no server required, no API latency, works offline after initial load\n- **Vite Glob Imports:** All `.md` files imported at build time via `import.meta.glob` with raw query, eliminating runtime file fetching\n- **Custom Markdown Pipeline:** react-markdown with remark-gfm for tables, rehype-highlight for code blocks, and custom component overrides for callout detection and anchor ID generation\n- **Responsive Three-Column Layout:** Sidebar navigation + content area + table of contents on desktop, collapsing gracefully to single-column on mobile\n- **SPA with Vercel Rewrites:** `vercel.json` configures catch-all rewrites so React Router handles all paths — direct links and browser refresh work correctly\n- **357 KB Gzipped Bundle:** Entire application including all 24 chapters of GDD content ships under 500 KB\n\n## Results\n\n**For the Development Team:**\n\n- Eliminated time spent scrolling through the Word document during development sessions\n- Design rules and stat tables are accessible in 2-3 keystrokes from any browser\n- Content stays current with the same Git workflow used for game code\n- Both team members have authenticated access without sharing credentials or links\n\n**Technical Demonstration:**\n\n- Full-stack web application architecture (client-side SPA with auth and search)\n- Authentication integration with third-party identity provider (Clerk + Google OAuth)\n- Client-side search engine implementation with fuzzy matching and relevance ranking\n- Custom markdown rendering pipeline with syntax highlighting and callout detection\n- Dark mode design system with custom color palette, typography, and component styling\n- Production deployment pipeline with automated builds and SPA routing configuration\n- Developer experience focus — keyboard shortcuts, fast navigation, and minimal friction\n\nThis project demonstrates the ability to identify a workflow bottleneck, design a focused solution, and deliver a production-quality tool that integrates into an existing development process. It shows practical application of React, authentication, search, and deployment — not as isolated skills, but as a cohesive product solving a real team need.",
+      "body_markdown": "## Overview\n\nThe MazeBreak GDD Wiki is a private documentation platform built for a 2-person Roblox game development team. It transforms a 30+ page Game Design Document into a searchable, navigable web application with 24 chapters covering everything from combat systems and enemy AI to monetization strategy and technical architecture.\n\nThe wiki serves as the single source of truth for all game design decisions, accessible instantly from any browser while working in Roblox Studio.\n\n## The Challenge\n\nGame development teams working from traditional design documents face compounding friction:\n\n- **Navigation bottleneck:** A 30+ page Word document requires scrolling and Ctrl+F to find anything, breaking flow during active development\n- **Cross-referencing difficulty:** Related systems (e.g., enemy damage and loot tables) live in separate sections with no linking between them\n- **Search limitations:** Word's find function matches exact text only — no fuzzy matching, no relevance ranking, no snippet previews\n- **Access control:** Sharing a Google Doc or Dropbox file offers limited control over who can view sensitive design decisions\n- **Update friction:** Editing a shared document risks formatting issues, merge conflicts, and unclear version history\n- **Context switching:** Developers working in Roblox Studio need to alt-tab to a separate application and manually locate the relevant section\n\nWithout a purpose-built reference tool, design documents become write-once artifacts that the team avoids consulting.\n\n## The Solution\n\nThe MazeBreak GDD Wiki addresses each friction point with targeted design decisions:\n\n**Instant Search:**\n\n- Ctrl+K opens a command-palette-style search modal\n- Fuse.js fuzzy matching finds results even with typos or partial terms\n- Results show chapter title, matched section heading, and text snippet with context\n- Keyboard navigation (arrow keys + Enter) keeps hands on the keyboard\n- Sub-50ms response time — faster than the developer can finish typing\n\n**Structured Navigation:**\n\n- 24 chapters organized into 7 logical groups (Core Design, Systems, Content & Economy, etc.)\n- Collapsible sidebar with active chapter highlighting\n- Previous/Next chapter navigation at the bottom of every page\n- Right-sidebar table of contents generated from H2/H3 headings with scroll tracking\n\n**Effortless Content Updates:**\n\n- Each chapter is a standalone markdown file with YAML frontmatter\n- Edit a `.md` file, commit, push — Vercel auto-deploys within 60 seconds\n- No CMS to learn, no database to manage, no build step to run manually\n- Git history provides full version tracking for free\n\n**Restricted Access:**\n\n- Clerk authentication with Google sign-in\n- Public sign-up disabled — only manually-provisioned users can access\n- Zero monthly cost on Clerk's free Hobby tier\n- No content visible without authentication\n\n**Developer-First Design:**\n\n- Dark mode UI inspired by Linear, Raycast, and Stripe Docs\n- JetBrains Mono headings, Plus Jakarta Sans body text\n- Syntax-highlighted code blocks for Luau snippets in the GDD\n- Tables render with proper styling — critical for stat tables, damage matrices, and loot probabilities\n- Design rule blockquotes render with colored accents (blue for rules, amber for warnings, red for danger)\n\n## Video Walkthrough\n\n[MazeBreak: Taming the GDD](https://cdn.cushlabs.ai/mazebreak-wiki/video/MazeBreak__Taming_the_GDD.mp4) — A full walkthrough of the documentation engine, demonstrating search, navigation, theming, and PDF export.\n\n## Screenshots\n\n![The Documentation Engine for Game Design](/images/mazebreak-wiki-01.png)\n_Hero — The documentation engine transforms scattered design files into a single searchable platform._\n\n![The 200-Page Monster](/images/mazebreak-wiki-02.png)\n_The Problem — Unreadable monoliths, scattered threads, and days wasted hunting for basic rules._\n\n![Order from Chaos](/images/mazebreak-wiki-03.png)\n_The Workflow — Markdown native content, Git push, instant deploy. Single source of truth._\n\n![Smart Engineering Decisions](/images/mazebreak-wiki-05.png)\n_Architecture — Vite eager imports, Fuse.js client-side search, React Router, and browser-native print._\n\n![Stop Managing Documents](/images/mazebreak-wiki-06.png)\n_Value Proposition — Search speed of Algolia, reading experience of Stripe, cost of static HTML._\n\n![Taming the 200-Page GDD Monster](/images/mazebreak-wiki-07.png)\n_Full Infographic — Problem, solution, architecture, and technical decisions at a glance._\n\n## Technical Highlights\n\n- **React 19 + Vite 7:** Fast build times, hot module replacement, and modern React features\n- **Client-Side Search Architecture:** Fuse.js indexes all markdown content at app initialization — no server required, no API latency, works offline after initial load\n- **Vite Glob Imports:** All `.md` files imported at build time via `import.meta.glob` with raw query, eliminating runtime file fetching\n- **Custom Markdown Pipeline:** react-markdown with remark-gfm for tables, rehype-highlight for code blocks, and custom component overrides for callout detection and anchor ID generation\n- **Responsive Three-Column Layout:** Sidebar navigation + content area + table of contents on desktop, collapsing gracefully to single-column on mobile\n- **SPA with Vercel Rewrites:** `vercel.json` configures catch-all rewrites so React Router handles all paths — direct links and browser refresh work correctly\n- **357 KB Gzipped Bundle:** Entire application including all 24 chapters of GDD content ships under 500 KB\n\n## Results\n\n**For the Development Team:**\n\n- Eliminated time spent scrolling through the Word document during development sessions\n- Design rules and stat tables are accessible in 2-3 keystrokes from any browser\n- Content stays current with the same Git workflow used for game code\n- Both team members have authenticated access without sharing credentials or links\n\n**Technical Demonstration:**\n\n- Full-stack web application architecture (client-side SPA with auth and search)\n- Authentication integration with third-party identity provider (Clerk + Google OAuth)\n- Client-side search engine implementation with fuzzy matching and relevance ranking\n- Custom markdown rendering pipeline with syntax highlighting and callout detection\n- Dark mode design system with custom color palette, typography, and component styling\n- Production deployment pipeline with automated builds and SPA routing configuration\n- Developer experience focus — keyboard shortcuts, fast navigation, and minimal friction\n\nThis project demonstrates the ability to identify a workflow bottleneck, design a focused solution, and deliver a production-quality tool that integrates into an existing development process. It shows practical application of React, authentication, search, and deployment — not as isolated skills, but as a cohesive product solving a real team need.",
       "repo_name": "mazebreak-wiki",
       "repo_url": "https://github.com/RCushmaniii/mazebreak-wiki",
       "thumbnail_fallback": "https://opengraph.githubassets.com/1/RCushmaniii/mazebreak-wiki",
