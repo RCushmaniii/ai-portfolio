@@ -5,12 +5,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { ArrowRight } from "lucide-react";
-import { t, getLocalizedPath, type Locale } from "@/i18n";
+import { dict } from "@/lib/strings";
 import type { PortfolioProject } from "@/lib/portfolio/types";
 
 interface ProjectCardProps {
   project: PortfolioProject;
-  locale: Locale;
   /** Show the "Featured" ribbon overlay. Useful on mixed grids; omit on
    *  all-featured contexts (e.g. the home page) where it would be redundant. */
   showFeaturedBadge?: boolean;
@@ -22,17 +21,15 @@ interface ProjectCardProps {
  */
 export const ProjectCard = memo(function ProjectCard({
   project,
-  locale,
   showFeaturedBadge = false,
 }: ProjectCardProps) {
-  const dict = t(locale);
   const [imgError, setImgError] = useState(false);
   const imageSrc = project.thumbnail || project.thumbnail_fallback;
   const showImage = imageSrc && !imgError;
 
   return (
     <Link
-      href={getLocalizedPath(`/portfolio/${project.slug}`, locale)}
+      href={`/portfolio/${project.slug}`}
       className="group flex h-full flex-col overflow-hidden rounded-lg border bg-card transition-shadow hover:shadow-lg"
     >
       <div className="relative aspect-video overflow-hidden bg-muted">

@@ -91,11 +91,11 @@
     ]
   },
   "ai-resume-tailor": {
-    "headline": "See Why Your Resume Gets Filtered Out",
-    "subheadline": "AI-powered ATS analysis that shows exactly why resumes get filtered and how to fix them — in under 10 seconds.",
+    "headline": "See How Your Resume Matches the Job",
+    "subheadline": "Compare a resume with a job posting and get a match score, the missing keywords and what to fix first, in English or Spanish.",
     "good_for": [
-      "Job seekers getting ghosted after applying to dozens of positions",
-      "Career coaches who need a scalable tool for client resume reviews",
+      "Job seekers who want to check a resume against one specific posting before applying",
+      "Career coaches who need to show clients specific improvements",
       "Bilingual professionals applying to jobs in both English and Spanish"
     ],
     "not_for": [
@@ -104,10 +104,10 @@
       "Job seekers applying to companies that don't use ATS systems"
     ],
     "what_you_get": [
-      "Structured ATS analysis with 0-100 match score per job posting",
+      "Structured analysis with a 0-100 match score per job posting",
       "Keyword gap analysis with severity coding and actionable fix suggestions",
-      "5 free analyses with zero signup — value delivered before any paywall",
-      "Full bilingual support for EN/ES resumes and job descriptions"
+      "3 free analyses with a free account, no credit card",
+      "English and Spanish across the interface and the analysis"
     ]
   },
   "ai-build-vs-outsource": {

@@ -1,14 +1,12 @@
 import { Badge } from '@/components/ui/badge';
-import { t, type Locale } from '@/i18n';
+import { dict } from '@/lib/strings';
 import type { PortfolioProject } from '@/lib/portfolio/types';
 
 interface ProjectAsideProps {
   project: PortfolioProject;
-  locale: Locale;
 }
 
-export function ProjectAside({ project, locale }: ProjectAsideProps) {
-  const dict = t(locale);
+export function ProjectAside({ project }: ProjectAsideProps) {
   const hasTechStack = project.tech_stack.length > 0;
   const hasTopics = project.github_topics.length > 0;
   if (!hasTechStack && !hasTopics) return null;

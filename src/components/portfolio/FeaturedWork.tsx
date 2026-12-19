@@ -1,18 +1,16 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ProjectCard } from "./ProjectCard";
-import { t, getLocalizedPath, type Locale } from "@/i18n";
+import { dict } from "@/lib/strings";
 import type { PortfolioProject } from "@/lib/portfolio/types";
 
 interface FeaturedWorkProps {
   projects: PortfolioProject[];
-  locale: Locale;
 }
 
 const FEATURED_LIMIT = 9;
 
-export function FeaturedWork({ projects, locale }: FeaturedWorkProps) {
-  const dict = t(locale);
+export function FeaturedWork({ projects }: FeaturedWorkProps) {
   const featured = projects
     .filter((p) => p.portfolio_featured)
     .slice(0, FEATURED_LIMIT);
@@ -28,13 +26,13 @@ export function FeaturedWork({ projects, locale }: FeaturedWorkProps) {
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {featured.map((project) => (
-          <ProjectCard key={project.slug} project={project} locale={locale} />
+          <ProjectCard key={project.slug} project={project} />
         ))}
       </div>
 
       <div className="text-center mt-8">
         <Link
-          href={getLocalizedPath("/portfolio", locale)}
+          href="/portfolio"
           className="inline-flex items-center gap-2 text-sm text-primary hover:underline"
         >
           {dict.featured_view_all} <ArrowRight className="h-4 w-4" />

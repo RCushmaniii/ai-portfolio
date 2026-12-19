@@ -133,8 +133,16 @@ try {
       ? resolveAssetUrl(overrides.video_poster, SELF_REPO) || ""
       : resolveAssetUrl(p.video_poster || "", p.repo_name) || "";
 
+    const position = orderConfig.order.indexOf(p.slug);
+
     return {
       ...p,
+      // portfolio-order.json decides the display order. Until 2026-12-18 nothing read its
+      // "order" list, so pages silently used each repo's own priority, ties included.
+      portfolio_priority:
+        position === -1
+          ? orderConfig.order.length + p.portfolio_priority
+          : position + 1,
       // Order config is the source of truth for featured status
       portfolio_featured:
         orderConfig.featured.length > 0
@@ -157,6 +165,7 @@ try {
       what_you_get: overrides.what_you_get,
     };
   });
+  projects.sort((a, b) => a.portfolio_priority - b.portfolio_priority);
   portfolioData = {
     generated_at: rawData.generated_at,
     projects,

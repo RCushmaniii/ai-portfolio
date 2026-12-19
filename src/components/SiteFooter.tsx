@@ -1,13 +1,7 @@
 import { GithubIcon } from '@/components/icons/GithubIcon';
-import { t, interpolate, type Locale } from '@/i18n';
+import { dict, interpolate } from '@/lib/strings';
 
-interface SiteFooterProps {
-  locale: Locale;
-}
-
-export function SiteFooter({ locale }: SiteFooterProps) {
-  const dict = t(locale);
-
+export function SiteFooter() {
   return (
     <footer className="border-t py-8 mt-16">
       <div className="container flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">

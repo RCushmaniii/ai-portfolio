@@ -11,7 +11,7 @@ import {
   sortProjects,
   searchProjects,
 } from "@/lib/portfolio/filters";
-import { t, interpolate, type Locale } from "@/i18n";
+import { dict, interpolate } from "@/lib/strings";
 import type {
   PortfolioProject,
   PortfolioCategory,
@@ -38,14 +38,12 @@ const VALID_SORTS: ReadonlySet<string> = new Set([
 
 interface PortfolioGridProps {
   projects: PortfolioProject[];
-  locale: Locale;
 }
 
-export function PortfolioGrid({ projects, locale }: PortfolioGridProps) {
+export function PortfolioGrid({ projects }: PortfolioGridProps) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
-  const dict = t(locale);
 
   const rawCategory = searchParams.get("category") || "all";
   const rawSort = searchParams.get("sort") || "priority";
@@ -112,7 +110,6 @@ export function PortfolioGrid({ projects, locale }: PortfolioGridProps) {
           onChange={handleSearchChange}
           resultCount={filteredAndSorted.length}
           totalCount={projects.length}
-          locale={locale}
         />
       </div>
 
@@ -121,12 +118,10 @@ export function PortfolioGrid({ projects, locale }: PortfolioGridProps) {
         <CategoryFilter
           value={category}
           onChange={(value) => updateParams("category", value)}
-          locale={locale}
         />
         <SortSelect
           value={sort}
           onChange={(value) => updateParams("sort", value)}
-          locale={locale}
         />
       </div>
 
@@ -169,7 +164,6 @@ export function PortfolioGrid({ projects, locale }: PortfolioGridProps) {
             <ProjectCard
               key={project.slug}
               project={project}
-              locale={locale}
               showFeaturedBadge
             />
           ))}

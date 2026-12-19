@@ -2,14 +2,13 @@
 
 import { Search, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { t, type Locale } from "@/i18n";
+import { dict } from "@/lib/strings";
 
 interface SearchInputProps {
   value: string;
   onChange: (value: string) => void;
   resultCount: number;
   totalCount: number;
-  locale: Locale;
 }
 
 /**
@@ -21,9 +20,7 @@ export function SearchInput({
   onChange,
   resultCount,
   totalCount,
-  locale,
 }: SearchInputProps) {
-  const dict = t(locale);
   const showCount = value.length > 0;
 
   return (

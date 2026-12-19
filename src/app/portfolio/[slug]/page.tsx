@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { getPortfolioProjects, getProjectBySlug } from '@/lib/portfolio/loader';
 import { PortfolioDetail } from '@/components/portfolio/PortfolioDetail';
 import { JsonLd } from '@/components/JsonLd';
-import { isValidLocale, LOCALES, t, type Locale } from '@/i18n';
+import { dict } from '@/lib/strings';
 
 const BASE_URL = 'https://ai-portfolio-cushlabs.vercel.app';
 
@@ -34,20 +34,16 @@ function getProjectJsonLd(project: Awaited<ReturnType<typeof getProjectBySlug>>)
 }
 
 interface Props {
-  params: Promise<{ locale: string; slug: string }>;
+  params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
   const projects = await getPortfolioProjects();
-  return LOCALES.flatMap((locale) =>
-    projects.map((p) => ({ locale, slug: p.slug })),
-  );
+  return projects.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale: rawLocale, slug } = await params;
-  const locale: Locale = isValidLocale(rawLocale) ? rawLocale : 'en';
-  const dict = t(locale);
+  const { slug } = await params;
   const project = await getProjectBySlug(slug);
 
   if (!project) {
@@ -62,7 +58,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: project.tagline,
       type: 'article',
       siteName: 'CUSHLABS',
-      url: locale === 'es' ? `${BASE_URL}/es/portfolio/${project.slug}` : `${BASE_URL}/portfolio/${project.slug}`,
+      url: `${BASE_URL}/portfolio/${project.slug}`,
       images: project.thumbnail ? [project.thumbnail] : [],
     },
     twitter: {
@@ -71,21 +67,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: project.tagline,
       images: project.thumbnail ? [project.thumbnail] : [],
     },
-    alternates: {
-      canonical: locale === 'es'
-        ? `${BASE_URL}/es/portfolio/${slug}`
-        : `${BASE_URL}/portfolio/${slug}`,
-      languages: {
-        en: `${BASE_URL}/portfolio/${slug}`,
-        es: `${BASE_URL}/es/portfolio/${slug}`,
-      },
-    },
+    alternates: { canonical: `${BASE_URL}/portfolio/${slug}` },
   };
 }
 
 export default async function ProjectPage({ params }: Props) {
-  const { locale: rawLocale, slug } = await params;
-  const locale: Locale = isValidLocale(rawLocale) ? rawLocale : 'en';
+  const { slug } = await params;
   const project = await getProjectBySlug(slug);
 
   if (!project) {
@@ -99,22 +86,20 @@ export default async function ProjectPage({ params }: Props) {
       {
         '@type': 'ListItem',
         position: 1,
-        name: locale === 'es' ? 'Inicio' : 'Home',
-        item: locale === 'es' ? `${BASE_URL}/es` : BASE_URL,
+        name: 'Home',
+        item: BASE_URL,
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Portfolio',
-        item: locale === 'es' ? `${BASE_URL}/es/portfolio` : `${BASE_URL}/portfolio`,
+        item: `${BASE_URL}/portfolio`,
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: project.title,
-        item: locale === 'es'
-          ? `${BASE_URL}/es/portfolio/${project.slug}`
-          : `${BASE_URL}/portfolio/${project.slug}`,
+        item: `${BASE_URL}/portfolio/${project.slug}`,
       },
     ],
   };
@@ -125,7 +110,7 @@ export default async function ProjectPage({ params }: Props) {
     <div className="container py-8">
       <JsonLd data={breadcrumbLd} />
       {projectLd && <JsonLd data={projectLd} />}
-      <PortfolioDetail project={project} locale={locale} />
+      <PortfolioDetail project={project} />
     </div>
   );
 }

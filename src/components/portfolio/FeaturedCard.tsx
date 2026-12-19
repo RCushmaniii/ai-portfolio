@@ -6,23 +6,21 @@ import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, AlertCircle, CheckCircle2 } from 'lucide-react';
-import { t, getLocalizedPath, type Locale } from '@/i18n';
+import { dict } from '@/lib/strings';
 import type { PortfolioProject } from '@/lib/portfolio/types';
 
 interface FeaturedCardProps {
   project: PortfolioProject;
-  locale: Locale;
 }
 
-export const FeaturedCard = memo(function FeaturedCard({ project, locale }: FeaturedCardProps) {
-  const dict = t(locale);
+export const FeaturedCard = memo(function FeaturedCard({ project }: FeaturedCardProps) {
   const [imgError, setImgError] = useState(false);
   const imageSrc = project.thumbnail || project.thumbnail_fallback;
   const showImage = imageSrc && !imgError;
 
   return (
     <Link
-      href={getLocalizedPath(`/portfolio/${project.slug}`, locale)}
+      href={`/portfolio/${project.slug}`}
       className="group block rounded-xl border bg-card overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-cush-orange/40"
     >
       <div className="flex flex-col md:flex-row">

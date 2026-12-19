@@ -47,6 +47,8 @@ The pipeline: `PORTFOLIO.md` (in repos) → `sync-portfolio.ts` → `content/por
 
 ## Middleware Locale Routing (Rewrite vs Redirect)
 
+> **Retired 2026-12-18.** The site is English only: the interface had a Spanish version but every project description was English. The middleware, the `[locale]` routes and `src/i18n/` are gone, and `next.config.ts` redirects `/es` links. The Spanish portfolio lives at https://www.cushlabs.ai/es/portfolio/.
+
 **Decision:** Middleware rewrites `/` to `/en/` (no visible URL change) for English, while `/es/` stays visible for Spanish.
 
 **Why:** English is the default locale and shouldn't show a prefix in the URL. Spanish needs the prefix for language identification. Using rewrites (not redirects) preserves clean URLs without causing redirect chains that hurt SEO.
@@ -99,6 +101,8 @@ Uses Next.js 15's `viewport` export (not `metadata`) with media-query-aware `the
 ---
 
 ## i18n Architecture
+
+> **Retired 2026-12-18**, see the note under Middleware Locale Routing. Interface text is in `src/lib/strings.ts`.
 
 **Decision:** File-based routing with `[locale]` dynamic segment. Translations are static TypeScript objects (not JSON files loaded at runtime).
 

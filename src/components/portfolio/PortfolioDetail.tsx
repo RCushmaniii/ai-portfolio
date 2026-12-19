@@ -7,29 +7,27 @@ import { HighlightBoxes } from "./HighlightBoxes";
 import { ProjectSidebar } from "./ProjectSidebar";
 import { ProjectAside } from "./ProjectAside";
 import { Check } from "lucide-react";
-import { t, type Locale } from "@/i18n";
+import { dict } from "@/lib/strings";
 import type { PortfolioProject } from "@/lib/portfolio/types";
 
 interface PortfolioDetailProps {
   project: PortfolioProject;
-  locale: Locale;
 }
 
-export function PortfolioDetail({ project, locale }: PortfolioDetailProps) {
-  const dict = t(locale);
+export function PortfolioDetail({ project }: PortfolioDetailProps) {
   const displayTitle = project.headline || project.title;
   const displaySubtitle = project.subheadline || project.tagline;
 
   return (
     <div>
-      <Breadcrumb projectTitle={project.title} locale={locale} />
+      <Breadcrumb projectTitle={project.title} />
 
       {/* 3-column layout: sidebar | main | aside */}
       <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr_220px] gap-8">
         {/* Left sidebar — sticky on desktop, inline on mobile */}
         <div className="order-2 lg:order-1">
           <div className="lg:sticky lg:top-20">
-            <ProjectSidebar project={project} locale={locale} />
+            <ProjectSidebar project={project} />
           </div>
         </div>
 
@@ -39,7 +37,6 @@ export function PortfolioDetail({ project, locale }: PortfolioDetailProps) {
           <ImageCarousel
             images={project.hero_images}
             title={project.title}
-            locale={locale}
             fallbackImage={project.thumbnail || project.thumbnail_fallback}
           />
 
@@ -81,12 +78,12 @@ export function PortfolioDetail({ project, locale }: PortfolioDetailProps) {
 
           {/* Highlight Boxes */}
           <div className="mb-8">
-            <HighlightBoxes project={project} locale={locale} />
+            <HighlightBoxes project={project} />
           </div>
 
           {/* Mobile-only: Tech stack (shown inline before content on small screens) */}
           <div className="lg:hidden mb-8">
-            <ProjectAside project={project} locale={locale} />
+            <ProjectAside project={project} />
           </div>
 
           {/* Problem & Solution */}
@@ -200,7 +197,7 @@ export function PortfolioDetail({ project, locale }: PortfolioDetailProps) {
         {/* Right aside — sticky on desktop, hidden on mobile (shown inline above) */}
         <div className="hidden lg:block order-3">
           <div className="lg:sticky lg:top-20">
-            <ProjectAside project={project} locale={locale} />
+            <ProjectAside project={project} />
           </div>
         </div>
       </div>
