@@ -12,9 +12,14 @@ const imagePathOrUrl = z
 // Lenient image field: coerces anything invalid (or non-string) to '' instead of failing.
 // Used for optional cosmetic fields where a bad value should degrade to the fallback, not
 // break the whole project's sync.
+// A repo path without its leading slash ("docs/images/a.png") is valid: it gets the slash.
+// Dropping those left CushLabs Sticker Gen with no images until 2026-12-19.
 const lenientImage = z.preprocess((v) => {
   if (typeof v !== "string") return "";
-  return v === "" || v.startsWith("/") || /^https?:\/\//.test(v) ? v : "";
+  if (v === "" || v.startsWith("/") || /^https?:\/\//.test(v)) return v;
+  return /^[\w.-]+\/\S+\.(png|jpe?g|webp|gif|svg|avif|mp4|webm)$/i.test(v)
+    ? `/${v}`
+    : "";
 }, z.string());
 
 // Hero image / slide object: { src, alt_en?, alt_es? }. Accepts a bare string too
