@@ -1,12 +1,12 @@
 {
   "_comment": "Display order and featured set. Mirrors cushlabs/src/data/portfolio-order.json (by slug here, by repo name there). Unlisted projects fall back to their portfolio_priority value.",
   "order": [
+    "cushlabs-messenger-bot",
+    "cushlabs-connect",
+    "cushlabs-voice-agent",
     "converso-ai-chatbot-saas",
     "ny-ai-chatbot",
-    "cushlabs-messenger-bot",
-    "cushlabs-voice-agent",
     "ny-english-teacher",
-    "cushlabs-connect",
     "biojalisco-species-id",
     "marketsignal",
     "cushlabs-investment-model",
@@ -40,14 +40,13 @@
     "cushlabs-games"
   ],
   "featured": [
+    "cushlabs-messenger-bot",
+    "cushlabs-connect",
+    "cushlabs-voice-agent",
     "converso-ai-chatbot-saas",
     "ny-ai-chatbot",
-    "cushlabs-messenger-bot",
-    "cushlabs-voice-agent",
     "ny-english-teacher",
-    "cushlabs-connect",
     "biojalisco-species-id",
-    "marketsignal",
     "context-writing-system"
   ]
 }

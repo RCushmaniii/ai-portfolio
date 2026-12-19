@@ -5,20 +5,17 @@ import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCallback, useEffect, useState } from "react";
-import type { Locale } from "@/i18n";
 import type { HeroImage } from "@/lib/portfolio/types";
 
 interface ImageCarouselProps {
   images: HeroImage[];
   title: string;
-  locale: Locale;
   fallbackImage?: string;
 }
 
 export function ImageCarousel({
   images,
   title,
-  locale,
   fallbackImage,
 }: ImageCarouselProps) {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
@@ -44,7 +41,7 @@ export function ImageCarousel({
 
   // Descriptive bilingual alt text, falling back to a generated label.
   const altFor = (img: HeroImage, index: number) => {
-    const alt = locale === "es" ? img.alt_es : img.alt_en;
+    const alt = img.alt_en;
     return alt || `${title} screenshot ${index + 1} of ${images.length}`;
   };
 

@@ -119,45 +119,16 @@ function stage2_secretScan() {
   pass(2, 'No secrets detected', '');
 }
 
-// ─── Stage 3: i18n Parity ──────────────────────────────────────────────
+// ─── Stage 3: Redirects ────────────────────────────────────────────────
 
-function stage3_i18nParity() {
-  const enPath = path.join(ROOT, 'src', 'i18n', 'translations', 'en.ts');
-  const esPath = path.join(ROOT, 'src', 'i18n', 'translations', 'es.ts');
-
-  if (!fs.existsSync(enPath)) fail(3, 'i18n parity', 'en.ts not found');
-  if (!fs.existsSync(esPath)) fail(3, 'i18n parity', 'es.ts not found');
-
-  // Extract keys using regex (avoids needing to import .ts at runtime)
-  function extractKeys(filePath: string): string[] {
-    const content = fs.readFileSync(filePath, 'utf-8');
-    const keys: string[] = [];
-    // Match "key:" or 'key:' patterns at start of line (with optional whitespace)
-    const keyRegex = /^\s+(\w+)\s*:/gm;
-    let match: RegExpExecArray | null;
-    while ((match = keyRegex.exec(content)) !== null) {
-      keys.push(match[1]);
+function stage3_redirects() {
+  const config = fs.readFileSync(path.join(ROOT, 'next.config.ts'), 'utf-8');
+  for (const source of ['"/es"', '"/es/:path*"']) {
+    if (!config.includes(`source: ${source}`)) {
+      fail(3, 'redirects', `next.config.ts no longer redirects ${source} (retired Spanish version)`);
     }
-    return keys.sort();
   }
-
-  const enKeys = extractKeys(enPath);
-  const esKeys = extractKeys(esPath);
-
-  const missingInEs = enKeys.filter((k) => !esKeys.includes(k));
-  const missingInEn = esKeys.filter((k) => !enKeys.includes(k));
-
-  if (missingInEs.length > 0 || missingInEn.length > 0) {
-    if (missingInEs.length > 0) {
-      console.error(`  Missing in es.ts: ${missingInEs.join(', ')}`);
-    }
-    if (missingInEn.length > 0) {
-      console.error(`  Missing in en.ts: ${missingInEn.join(', ')}`);
-    }
-    fail(3, 'i18n parity', 'Translation key mismatch between en and es');
-  }
-
-  pass(3, 'i18n parity confirmed', `en: ${enKeys.length} keys, es: ${esKeys.length} keys`);
+  pass(3, 'redirects confirmed', 'old /es links still land on an English page');
 }
 
 // ─── Stage 4: TypeScript ────────────────────────────────────────────────
@@ -222,7 +193,7 @@ separator();
 
 stage1_dataFiles();
 stage2_secretScan();
-stage3_i18nParity();
+stage3_redirects();
 stage4_typescript();
 stage5_build();
 stage6_staticArtifacts();

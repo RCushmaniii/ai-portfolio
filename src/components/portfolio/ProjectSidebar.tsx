@@ -2,17 +2,14 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ExternalLink, Calendar, Code2, Activity } from 'lucide-react';
 import { GithubIcon } from '@/components/icons/GithubIcon';
-import { t, type Locale } from '@/i18n';
+import { dict } from '@/lib/strings';
 import type { PortfolioProject } from '@/lib/portfolio/types';
 
 interface ProjectSidebarProps {
   project: PortfolioProject;
-  locale: Locale;
 }
 
-export function ProjectSidebar({ project, locale }: ProjectSidebarProps) {
-  const dict = t(locale);
-
+export function ProjectSidebar({ project }: ProjectSidebarProps) {
   return (
     <aside className="space-y-6">
       {/* Action Buttons */}

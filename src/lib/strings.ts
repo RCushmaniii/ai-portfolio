@@ -1,4 +1,5 @@
-export const en = {
+/** Every piece of interface text on the site. English only since 2026-12-18. */
+export const dict = {
   // Nav
   nav_home: "Home",
   nav_portfolio: "Portfolio",
@@ -31,7 +32,6 @@ export const en = {
   mobile_menu_navigation: "Navigation",
   mobile_menu_settings: "Settings",
   mobile_menu_theme: "Theme",
-  mobile_menu_language: "Language",
 
   // Portfolio Grid
   portfolio_title: "Portfolio",
@@ -126,3 +126,13 @@ export const en = {
   not_found_project_description:
     "The project you're looking for doesn't exist.",
 } as const;
+
+/** Replace {key} placeholders in a template string */
+export function interpolate(
+  template: string,
+  vars: Record<string, string | number>,
+): string {
+  return template.replace(/\{(\w+)\}/g, (_, key) =>
+    key in vars ? String(vars[key]) : `{${key}}`,
+  );
+}

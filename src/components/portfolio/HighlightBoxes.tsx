@@ -1,14 +1,12 @@
 import { Check, X, Gift } from 'lucide-react';
-import { t, type Locale } from '@/i18n';
+import { dict } from '@/lib/strings';
 import type { PortfolioProject } from '@/lib/portfolio/types';
 
 interface HighlightBoxesProps {
   project: PortfolioProject;
-  locale: Locale;
 }
 
-export function HighlightBoxes({ project, locale }: HighlightBoxesProps) {
-  const dict = t(locale);
+export function HighlightBoxes({ project }: HighlightBoxesProps) {
   const { good_for, not_for, what_you_get } = project;
 
   // Don't render if no override data exists

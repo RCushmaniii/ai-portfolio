@@ -1,56 +1,38 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getPortfolioProjects } from "@/lib/portfolio/loader";
 import { PortfolioGrid } from "@/components/portfolio/PortfolioGrid";
 import { Skeleton } from "@/components/ui/skeleton";
-import { isValidLocale, t, interpolate, type Locale } from "@/i18n";
+import { dict, interpolate } from "@/lib/strings";
 
 const BASE_URL = "https://ai-portfolio-cushlabs.vercel.app";
 
-interface Props {
-  params: Promise<{ locale: string }>;
-}
-
-export async function generateMetadata({ params }: Props) {
-  const { locale: rawLocale } = await params;
-  const locale: Locale = isValidLocale(rawLocale) ? rawLocale : "en";
-  const dict = t(locale);
-
-  const canonical =
-    locale === "es" ? `${BASE_URL}/es/portfolio` : `${BASE_URL}/portfolio`;
-
-  return {
+export const metadata: Metadata = {
+  title: dict.portfolio_title,
+  description: dict.meta_portfolio_description,
+  alternates: { canonical: `${BASE_URL}/portfolio` },
+  openGraph: {
     title: dict.portfolio_title,
     description: dict.meta_portfolio_description,
-    alternates: {
-      canonical,
-      languages: {
-        en: `${BASE_URL}/portfolio`,
-        es: `${BASE_URL}/es/portfolio`,
+    url: `${BASE_URL}/portfolio`,
+    siteName: "CUSHLABS",
+    type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "CushLabs AI Services — AI That Works While You Sleep",
       },
-    },
-    openGraph: {
-      title: dict.portfolio_title,
-      description: dict.meta_portfolio_description,
-      url: canonical,
-      siteName: "CUSHLABS",
-      type: "website",
-      images: [
-        {
-          url: "/og-image.png",
-          width: 1200,
-          height: 630,
-          alt: "CushLabs AI Services — AI That Works While You Sleep",
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: dict.portfolio_title,
-      description: dict.meta_portfolio_description,
-      images: ["/og-image.png"],
-    },
-  };
-}
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: dict.portfolio_title,
+    description: dict.meta_portfolio_description,
+    images: ["/og-image.png"],
+  },
+};
 
 function PortfolioGridSkeleton() {
   return (
@@ -81,10 +63,7 @@ function PortfolioGridSkeleton() {
   );
 }
 
-export default async function PortfolioPage({ params }: Props) {
-  const { locale: rawLocale } = await params;
-  const locale: Locale = isValidLocale(rawLocale) ? rawLocale : "en";
-  const dict = t(locale);
+export default async function PortfolioPage() {
   const projects = await getPortfolioProjects();
 
   return (
@@ -97,7 +76,7 @@ export default async function PortfolioPage({ params }: Props) {
       </div>
 
       <Suspense fallback={<PortfolioGridSkeleton />}>
-        <PortfolioGrid projects={projects} locale={locale} />
+        <PortfolioGrid projects={projects} />
       </Suspense>
     </div>
   );

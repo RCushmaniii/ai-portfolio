@@ -6,8 +6,7 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
-import { LanguageToggle } from './LanguageToggle';
-import { t, getLocalizedPath, type Locale } from '@/i18n';
+import { dict } from '@/lib/strings';
 import {
   Sheet,
   SheetContent,
@@ -16,18 +15,13 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet';
 
-interface SiteHeaderProps {
-  locale: Locale;
-}
-
-export function SiteHeader({ locale }: SiteHeaderProps) {
+export function SiteHeader() {
   const pathname = usePathname();
-  const dict = t(locale);
   const [open, setOpen] = useState(false);
 
   const navLinks = [
-    { href: getLocalizedPath('/featured', locale), label: dict.nav_featured },
-    { href: getLocalizedPath('/portfolio', locale), label: dict.nav_portfolio },
+    { href: '/featured', label: dict.nav_featured },
+    { href: '/portfolio', label: dict.nav_portfolio },
   ];
 
   function isActive(href: string) {
@@ -37,7 +31,7 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-14 items-center justify-between">
-        <Link href={getLocalizedPath('/', locale)} className="flex items-center gap-2 font-bold text-lg">
+        <Link href="/" className="flex items-center gap-2 font-bold text-lg">
           <Image src="/logo.png" alt="CushLabs" width={28} height={28} className="flex-shrink-0" />
           <span>CUSH<span className="text-cush-orange">LABS</span> <span className="font-normal text-muted-foreground">Portfolio</span></span>
         </Link>
@@ -57,7 +51,6 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
               {link.label}
             </Link>
           ))}
-          <LanguageToggle locale={locale} />
           <ThemeToggle />
         </nav>
 
@@ -110,10 +103,6 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
                     {dict.mobile_menu_settings}
                   </p>
                   <div className="flex flex-col gap-3">
-                    <div className="flex items-center justify-between px-3">
-                      <span className="text-sm text-muted-foreground">{dict.mobile_menu_language}</span>
-                      <LanguageToggle locale={locale} />
-                    </div>
                     <div className="flex items-center justify-between px-3">
                       <span className="text-sm text-muted-foreground">{dict.mobile_menu_theme}</span>
                       <ThemeToggle />

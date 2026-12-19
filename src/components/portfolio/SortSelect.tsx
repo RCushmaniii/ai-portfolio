@@ -7,18 +7,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { t, type Locale } from '@/i18n';
+import { dict } from '@/lib/strings';
 import type { SortOption } from '@/lib/portfolio/types';
 
 interface SortSelectProps {
   value: SortOption;
   onChange: (value: string) => void;
-  locale: Locale;
 }
 
-export function SortSelect({ value, onChange, locale }: SortSelectProps) {
-  const dict = t(locale);
-
+export function SortSelect({ value, onChange }: SortSelectProps) {
   const SORT_OPTIONS: Array<{ value: SortOption; label: string }> = [
     { value: 'priority', label: dict.sort_priority },
     { value: 'recent', label: dict.sort_recent },

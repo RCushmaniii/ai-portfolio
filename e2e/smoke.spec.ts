@@ -1,4 +1,9 @@
 import { test, expect } from "@playwright/test";
+import { readFileSync } from "node:fs";
+
+const order = JSON.parse(
+  readFileSync("content/portfolio-order.json", "utf-8"),
+) as { order: string[]; featured: string[] };
 
 test.describe("Smoke Tests", () => {
   test("homepage loads and displays key content", async ({ page }) => {
@@ -18,7 +23,6 @@ test.describe("Smoke Tests", () => {
   test("portfolio page loads with project cards", async ({ page }) => {
     await page.goto("/portfolio");
     await expect(page).toHaveTitle(/Portfolio.*CUSHLABS/i);
-    // Portfolio cards link to /en/portfolio/<slug> or /portfolio/<slug>
     const cards = page.locator('a[href*="/portfolio/"]');
     await expect(cards.first()).toBeVisible({ timeout: 15_000 });
     expect(await cards.count()).toBeGreaterThan(0);
@@ -47,16 +51,32 @@ test.describe("Smoke Tests", () => {
     await expect(page.getByRole("heading").first()).toBeVisible();
   });
 
-  test("featured page loads", async ({ page }) => {
+  test("featured page follows portfolio-order.json", async ({ page }) => {
     await page.goto("/featured");
     await expect(page.getByRole("heading").first()).toBeVisible();
+    const hrefs = await page
+      .locator('main a[href^="/portfolio/"]')
+      .evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+    const shown = [...new Set(hrefs)].map((h) => h?.replace("/portfolio/", ""));
+    const expected = order.order.filter((slug) => order.featured.includes(slug));
+    expect(shown).toEqual(expected);
   });
 
-  test("Spanish locale works", async ({ page }) => {
+  test("old Spanish links redirect to the English page", async ({ page }) => {
+    await page.goto("/es/featured");
+    await expect(page).toHaveURL(/^[^/]*\/\/[^/]+\/featured$/);
+    await expect(page.getByRole("heading").first()).toBeVisible();
     await page.goto("/es");
-    await expect(
-      page.getByText("IA Que Trabaja Mientras Duermes"),
-    ).toBeVisible();
+    await expect(page.getByText("AI That Works While You Sleep")).toBeVisible();
+  });
+
+  test("a Spanish browser gets the English site", async ({ browser }) => {
+    const context = await browser.newContext({ locale: "es-MX" });
+    const page = await context.newPage();
+    await page.goto("/portfolio");
+    await expect(page).toHaveURL(/\/portfolio$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await context.close();
   });
 
   test("no critical console errors on key pages", async ({ page }) => {

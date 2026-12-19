@@ -1,22 +1,18 @@
 "use client";
 
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { t, type Locale } from "@/i18n";
+import { dict } from "@/lib/strings";
 import type { PortfolioCategory } from "@/lib/portfolio/types";
 
 interface CategoryFilterProps {
   value: PortfolioCategory | "all" | "featured";
   onChange: (value: string) => void;
-  locale: Locale;
 }
 
 export function CategoryFilter({
   value,
   onChange,
-  locale,
 }: CategoryFilterProps) {
-  const dict = t(locale);
-
   const CATEGORIES: Array<{
     value: PortfolioCategory | "all" | "featured";
     label: string;

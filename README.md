@@ -2,7 +2,7 @@
 
 ![Next.js](https://img.shields.io/badge/Next.js_16-black?style=flat-square&logo=next.js) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) ![React 19](https://img.shields.io/badge/React_19-61DAFB?style=flat-square&logo=react&logoColor=black) ![Vercel](https://img.shields.io/badge/Vercel-000?style=flat-square&logo=vercel)
 
-> A bilingual (EN/ES) static portfolio system that aggregates project data from GitHub repositories and renders a professional, filterable showcase with SEO optimization and WebP images.
+> A static portfolio system that aggregates project data from GitHub repositories and renders a professional, filterable showcase with SEO optimization and WebP images.
 
 **Live Demo:** [ai-portfolio-cushlabs.vercel.app](https://ai-portfolio-cushlabs.vercel.app/)
 
@@ -49,7 +49,6 @@ On the display side, Next.js App Router serves statically-generated pages. A ser
 - **Server/client component split**: Pages load data server-side via `fs`; filtering runs client-side via pure functions in `filters.ts`
 - **URL-driven state**: Category and sort selections stored in search params for shareable, bookmarkable filtered views
 - **Order override system**: A `portfolio-order.json` config controls display priority and featured badges without code changes
-- **Bilingual (EN/ES)**: Full internationalization with middleware-based locale routing, per-locale `<html lang>`, and descriptive bilingual (`alt_en`/`alt_es`) image alt text
 - **R2 CDN assets**: Project thumbnails and hero images resolve to a Cloudflare R2 store (`cdn.cushlabs.ai`) with a branded fallback card — no broken images
 - **Instant client-side search**: Results filter as you type while the URL syncs debounced for shareable links
 - **SEO optimized**: Dynamic sitemap with `hreflang` alternates, robots.txt, JSON-LD structured data (Organization, BreadcrumbList, SoftwareApplication), canonical URLs, Open Graph + Twitter cards
@@ -119,22 +118,20 @@ ai-portfolio/
 │   └── generate-portfolio.ts    # PORTFOLIO.md generator
 ├── src/
 │   ├── app/
-│   │   ├── layout.tsx           # Pass-through root (html/lang lives per-locale)
-│   │   ├── sitemap.ts           # Dynamic sitemap with i18n alternates
+│   │   ├── layout.tsx           # Root layout (metadata, Organization JSON-LD)
+│   │   ├── page.tsx             # Home page
+│   │   ├── sitemap.ts           # Dynamic sitemap
 │   │   ├── robots.ts            # Robots.txt (allow all)
-│   │   └── [locale]/
-│   │       ├── layout.tsx       # Locale layout (html lang, metadata, JSON-LD)
-│   │       ├── page.tsx         # Home page
-│   │       ├── featured/        # Featured projects page
-│   │       └── portfolio/
-│   │           ├── page.tsx     # Portfolio grid
-│   │           └── [slug]/      # Project detail (JSON-LD)
+│   │   ├── featured/            # Featured projects page
+│   │   └── portfolio/
+│   │       ├── page.tsx         # Portfolio grid
+│   │       └── [slug]/          # Project detail (JSON-LD)
 │   ├── components/
 │   │   ├── JsonLd.tsx           # Reusable JSON-LD structured data
 │   │   ├── portfolio/           # Portfolio-specific components
 │   │   └── ui/                  # shadcn/ui (generated)
-│   ├── i18n/                    # Internationalization (EN/ES)
 │   └── lib/
+│       ├── strings.ts           # Interface text
 │       └── portfolio/
 │           ├── loader.ts        # Server-side data loading
 │           ├── schema.ts        # Zod validation & transforms
